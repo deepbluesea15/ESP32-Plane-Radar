@@ -223,6 +223,8 @@ bool fetchUpdate(double center_lat, double center_lon, float fetch_radius_km) {
     Serial.println("adsb: http.begin failed");
     return false;
   }
+  http.useHTTP10(true);  // avoid chunked transfer-encoding; readResponseBodyWithPoll
+                         // reads the raw stream and can't de-chunk it itself.
 
   http.setTimeout(kRequestTimeoutMs);
   const int code = performGetWithPoll(http);
